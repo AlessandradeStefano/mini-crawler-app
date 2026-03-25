@@ -9,7 +9,7 @@ import { requestId } from "./middleware/requestId";
 import { connectRabbit, publishCrawlRequest } from "./rabbit";
 import { normalizeUrl, UrlValidationError } from "./utils/normalizeUrl";
 import { Page } from "./models/Page";
-import { CrawlLock } from "./models/CrawlLock";
+import { CrawlLock, CrawlLockDoc } from "./models/CrawlLock";
 
 const PORT = Number(process.env.PORT || 8080);
 const MONGO_URI = process.env.MONGO_URI || "mongodb://mongo:27017/mini-crawler";
@@ -81,7 +81,7 @@ async function start() {
     const uid = ulid();
     const expiresAt = new Date(now.getTime() + 5 * 60 * 1000);
 
-    let lock = await CrawlLock.findOneAndUpdate(
+    let lock: mongoose.HydratedDocument<CrawlLockDoc> | null = await CrawlLock.findOneAndUpdate(
       { _id: normalized, $or: [{ expiresAt: { $lt: now } }, { expiresAt: { $exists: false } }] },
       { $set: { uid, expiresAt } },
       { new: true, upsert: true }

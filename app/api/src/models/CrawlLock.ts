@@ -1,6 +1,6 @@
 import mongoose, { Schema } from "mongoose";
 
-export interface CrawlLockDoc extends mongoose.Document {
+export interface CrawlLockDoc {
   _id: string;
   uid: string;
   expiresAt: Date;
