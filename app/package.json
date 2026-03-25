@@ -1,0 +1,9 @@
+{
+  "name": "mini-crawler",
+  "private": true,
+  "packageManager": "yarn@1.22.22",
+  "scripts": {
+    "build-frontend": "node scripts/build-frontend.js",
+    "test:e2e": "node scripts/test-e2e.js"
+  }
+}

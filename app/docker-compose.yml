@@ -1,0 +1,42 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    ports:
+      - "8080:8080"
+    environment:
+      PORT: ${PORT:-8080}
+      MONGO_URI: ${MONGO_URI:-mongodb://mongo:27017/mini-crawler}
+      RABBIT_URL: ${RABBIT_URL:-amqp://rabbit:5672}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_MODEL: ${OPENAI_MODEL:-gpt-4.1-mini}
+      OPENAI_MOCK: ${OPENAI_MOCK:-1}
+    depends_on:
+      - mongo
+      - rabbit
+  worker:
+    build:
+      context: .
+      dockerfile: Dockerfile.worker
+    environment:
+      MONGO_URI: ${MONGO_URI:-mongodb://mongo:27017/mini-crawler}
+      RABBIT_URL: ${RABBIT_URL:-amqp://rabbit:5672}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_MODEL: ${OPENAI_MODEL:-gpt-4.1-mini}
+      OPENAI_MOCK: ${OPENAI_MOCK:-1}
+    depends_on:
+      - mongo
+      - rabbit
+  mongo:
+    image: mongo:7
+    volumes:
+      - mongo_data:/data/db
+  rabbit:
+    image: rabbitmq:3-management
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+
+volumes:
+  mongo_data:

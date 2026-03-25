@@ -1,0 +1,16 @@
+FROM node:20-alpine AS build
+WORKDIR /app
+RUN corepack enable && corepack prepare yarn@1.22.22 --activate
+COPY api/package.json ./api/
+RUN cd api && yarn install
+COPY api ./api
+RUN cd api && yarn build
+
+FROM node:20-alpine
+WORKDIR /app
+RUN corepack enable && corepack prepare yarn@1.22.22 --activate
+COPY api/package.json ./api/
+RUN cd api && yarn install --production
+COPY --from=build /app/api/dist ./api/dist
+COPY --from=build /app/api/public ./api/public
+CMD ["node", "api/dist/index.js"]

@@ -1,0 +1,15 @@
+FROM mcr.microsoft.com/playwright:v1.47.0-jammy AS build
+WORKDIR /app
+RUN corepack enable && corepack prepare yarn@1.22.22 --activate
+COPY worker/package.json ./worker/
+RUN cd worker && yarn install
+COPY worker ./worker
+RUN cd worker && yarn build
+
+FROM mcr.microsoft.com/playwright:v1.47.0-jammy
+WORKDIR /app
+RUN corepack enable && corepack prepare yarn@1.22.22 --activate
+COPY worker/package.json ./worker/
+RUN cd worker && yarn install --production
+COPY --from=build /app/worker/dist ./worker/dist
+CMD ["node", "worker/dist/index.js"]

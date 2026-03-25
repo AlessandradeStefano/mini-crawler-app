@@ -1,0 +1,9 @@
+services:
+  fixtures-ok:
+    image: nginx:alpine
+    volumes:
+      - ./fixtures/ok:/usr/share/nginx/html:ro
+  fixtures-blocked:
+    image: nginx:alpine
+    volumes:
+      - ./fixtures/blocked:/usr/share/nginx/html:ro
