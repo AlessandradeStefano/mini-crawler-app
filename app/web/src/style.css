@@ -1,0 +1,218 @@
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@400;600;700&display=swap");
+
+:root {
+  color-scheme: light;
+  --bg: #f5f0e8;
+  --bg-accent: #fef7ee;
+  --ink: #1f1a17;
+  --muted: #6b5f57;
+  --primary: #e6683a;
+  --primary-dark: #c4522a;
+  --card: #ffffff;
+  --shadow: 0 20px 40px rgba(28, 20, 15, 0.15);
+  --radius: 18px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "IBM Plex Sans", system-ui, sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(1200px 600px at 15% -10%, #ffe7d6 0%, transparent 55%),
+    radial-gradient(900px 500px at 90% 10%, #f7d9cc 0%, transparent 60%),
+    var(--bg);
+}
+
+#app {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 20px;
+}
+
+.app-shell {
+  width: min(980px, 100%);
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 28px;
+  animation: fadeIn 0.6s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero {
+  padding: 32px 30px;
+}
+
+.hero h1 {
+  font-family: "Space Grotesk", system-ui, sans-serif;
+  font-size: clamp(2rem, 3vw, 2.8rem);
+  margin: 0 0 16px;
+  letter-spacing: -0.02em;
+}
+
+.hero p {
+  margin: 0 0 24px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.input-card {
+  background: var(--card);
+  padding: 26px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  border: 1px solid rgba(31, 26, 23, 0.05);
+}
+
+label {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+input[type="url"] {
+  width: 100%;
+  margin-top: 10px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(31, 26, 23, 0.2);
+  font-size: 1rem;
+  font-family: "IBM Plex Sans", system-ui, sans-serif;
+}
+
+input[type="url"]:focus {
+  outline: 2px solid rgba(230, 104, 58, 0.4);
+  border-color: var(--primary);
+}
+
+.helper {
+  margin-top: 8px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.helper.error {
+  color: #b23c2f;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+button {
+  border: none;
+  border-radius: 999px;
+  padding: 12px 20px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+button.primary {
+  background: var(--primary);
+  color: white;
+  box-shadow: 0 14px 24px rgba(230, 104, 58, 0.35);
+}
+
+button.primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 16px 30px rgba(230, 104, 58, 0.4);
+}
+
+button.primary:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+  transform: none;
+  box-shadow: none;
+}
+
+button.ghost {
+  background: transparent;
+  color: var(--muted);
+}
+
+.status-card {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 22px;
+  box-shadow: var(--shadow);
+  min-height: 280px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.status-card h2 {
+  font-family: "Space Grotesk", system-ui, sans-serif;
+  font-size: 1.4rem;
+  margin: 0;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  background: #f2f1ef;
+  color: var(--muted);
+}
+
+.loader {
+  height: 140px;
+  border-radius: 14px;
+  background: linear-gradient(90deg, #f2ede6, #f7f2ea, #f2ede6);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.preview img {
+  width: 100%;
+  border-radius: 12px;
+  border: 1px solid rgba(31, 26, 23, 0.1);
+}
+
+.description {
+  font-size: 0.95rem;
+  color: var(--ink);
+  line-height: 1.6;
+  white-space: pre-line;
+}
+
+.error-box {
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: #fbe7e4;
+  color: #8a2f27;
+  border: 1px solid #f1b0a9;
+}
+
+@media (max-width: 900px) {
+  .app-shell {
+    grid-template-columns: 1fr;
+  }
+}
